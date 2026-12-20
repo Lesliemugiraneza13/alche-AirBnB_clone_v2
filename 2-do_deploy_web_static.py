@@ -3,7 +3,7 @@
 import os
 from fabric.api import env, put, run, settings
 
-env.hosts = ['<IP web-01>', '<IP web-02>']
+env.hosts = ['3.83.48.135', 'YOUR.WEB02.IP']
 
 
 def do_deploy(archive_path):

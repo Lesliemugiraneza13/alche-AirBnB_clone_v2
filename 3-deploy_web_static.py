@@ -4,7 +4,7 @@ import os
 from datetime import datetime
 from fabric.api import env, local, put, run, settings
 
-env.hosts = ['<IP web-01>', '<IP web-02>']
+env.hosts = ['3.83.48.135', 'YOUR.WEB02.IP']
 
 
 def do_pack():
