@@ -26,8 +26,8 @@ def do_deploy(archive_path):
             "mkdir -p {}/".format(release),
             "tar -xzf /tmp/{} -C {}/".format(filename, release),
             "rm /tmp/{}".format(filename),
-            "mv {}/web_static/* {}/".format(release, release),
-            "rm -rf {}/web_static".format(release),
+            "if [ -d {r}/web_static ]; then mv {r}/web_static/* {r}/ && "
+            "rm -rf {r}/web_static; fi".format(r=release),
             "rm -rf /data/web_static/current",
             "ln -s {}/ /data/web_static/current".format(release),
         ]
