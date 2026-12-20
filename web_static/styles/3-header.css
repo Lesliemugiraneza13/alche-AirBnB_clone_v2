@@ -1,0 +1,12 @@
+header {
+  background-color: white;
+  background-image: url("../images/logo.svg");
+  background-repeat: no-repeat;
+  background-position: 20px center;
+  background-size: auto 40px;
+  border-bottom: 1px solid #CCCCCC;
+  box-sizing: border-box;
+  height: 70px;
+  width: 100%;
+  flex: none;
+}
