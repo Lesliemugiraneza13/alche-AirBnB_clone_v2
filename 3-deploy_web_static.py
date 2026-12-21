@@ -33,6 +33,7 @@ def do_deploy(archive_path):
         if put(archive_path, "/tmp/{}".format(filename)).failed:
             return False
         steps = [
+            "rm -rf {}".format(release),
             "mkdir -p {}/".format(release),
             "tar -xzf /tmp/{} -C {}/".format(filename, release),
             "rm /tmp/{}".format(filename),
