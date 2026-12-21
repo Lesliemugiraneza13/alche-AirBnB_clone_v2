@@ -109,6 +109,31 @@ A parameter that does not fit these rules is skipped.
 With `FileStorage`, `State.cities`, `Place.reviews` and `Place.amenities` are
 properties that look the related objects up in the storage.
 
+## Web application (Flask)
+
+The `web_flask` package serves the data with Flask on `0.0.0.0:5000`. Each
+script is started with `python3 -m web_flask.<script name>`; the database
+ones need the `HBNB_*` environment variables and `HBNB_TYPE_STORAGE=db`.
+
+| Script | Routes |
+| --- | --- |
+| `0-hello_route.py` | `/` |
+| `1-hbnb_route.py` | `/`, `/hbnb` |
+| `2-c_route.py` | adds `/c/<text>` |
+| `3-python_route.py` | adds `/python/(<text>)` (default `is cool`) |
+| `4-number_route.py` | adds `/number/<n>` (integers only) |
+| `5-number_template.py` | adds `/number_template/<n>` |
+| `6-number_odd_or_even.py` | adds `/number_odd_or_even/<n>` |
+| `7-states_list.py` | `/states_list` |
+| `8-cities_by_states.py` | `/cities_by_states` |
+| `9-states.py` | `/states`, `/states/<id>` |
+| `10-hbnb_filters.py` | `/hbnb_filters` |
+
+After each request the scripts that read the storage call `storage.close()`
+from an `@app.teardown_appcontext` handler, so the next request gets a fresh
+session. `FileStorage.close()` reloads the JSON file; `DBStorage.close()`
+removes the current session.
+
 ## Testing
 
 ```
