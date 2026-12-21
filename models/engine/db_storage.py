@@ -2,7 +2,6 @@
 """Defines the DBStorage class, a MySQL storage engine using SQLAlchemy."""
 from os import getenv
 from sqlalchemy import create_engine
-from sqlalchemy.engine.url import URL
 from sqlalchemy.orm import scoped_session, sessionmaker
 from models.base_model import Base
 from models.user import User
@@ -24,12 +23,10 @@ class DBStorage:
 
     def __init__(self):
         """Create the engine from the environment variables."""
-        url = URL.create("mysql+mysqldb",
-                         username=getenv("HBNB_MYSQL_USER"),
-                         password=getenv("HBNB_MYSQL_PWD"),
-                         host=getenv("HBNB_MYSQL_HOST", "localhost"),
-                         database=getenv("HBNB_MYSQL_DB"))
-        self.__engine = create_engine(url, pool_pre_ping=True)
+        url = "mysql+mysqldb://{}:{}@{}/{}".format(
+            getenv("HBNB_MYSQL_USER"), getenv("HBNB_MYSQL_PWD"),
+            getenv("HBNB_MYSQL_HOST", "localhost"), getenv("HBNB_MYSQL_DB"))
+        self.__engine = create_engine(url)
         if getenv("HBNB_ENV") == "test":
             Base.metadata.drop_all(self.__engine)
 

@@ -9,6 +9,14 @@ import models
 Base = declarative_base()
 
 
+def _parse_date(value):
+    """Convert an ISO date string, with or without microseconds."""
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f")
+    except ValueError:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%S")
+
+
 def _is_related(value):
     """Return True if value is a model or a list of models (a relationship)."""
     if isinstance(value, BaseModel):
@@ -30,7 +38,7 @@ class BaseModel:
             if key == "__class__":
                 continue
             if key in ("created_at", "updated_at") and isinstance(value, str):
-                value = datetime.fromisoformat(value)
+                value = _parse_date(value)
             setattr(self, key, value)
         table = getattr(self, "__table__", None)
         if table is not None:
